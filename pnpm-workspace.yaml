@@ -1,2 +1,4 @@
 minimumReleaseAgeExclude:
   - vite@8.4.4
+overrides:
+  mermaid>katex: 0.19.1
