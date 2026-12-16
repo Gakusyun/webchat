@@ -1,0 +1,43 @@
+{
+  "name": "webchat",
+  "private": true,
+  "version": "0.1.4",
+  "description": "基于 DeepSeek API 的静态聊天示例。",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "type": "tsc -b",
+    "lint": "oxlint src vite.config.ts",
+    "format": "oxfmt --write ."
+  },
+  "dependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/mdast": "~4.0.4",
+    "@types/prismjs": "^1.26.6",
+    "clsx": "2.1.1",
+    "fflate": "0.8.4",
+    "idb": "8.0.4",
+    "katex": "0.19.1",
+    "mdast-util-find-and-replace": "3.0.5",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "mdast-util-math": "3.0.0",
+    "mermaid": "12.4.1",
+    "micromark-extension-gfm": "3.0.0",
+    "micromark-extension-llm-math": "3.1.0",
+    "preact": "^11.3.0",
+    "prismjs": "1.30.0",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.4"
+  }
+}
