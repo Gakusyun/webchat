@@ -178,6 +178,7 @@
   padding: var(--input-padding-top) 12px 0 16px;
   border: none;
   font: inherit;
+  font-family: var(--dsw-font-chat);
   line-height: inherit;
   font-variant-ligatures: no-contextual;
   word-break: break-word;
