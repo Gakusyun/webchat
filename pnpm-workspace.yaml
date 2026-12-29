@@ -1,5 +1,4 @@
 minimumReleaseAgeExclude:
   - vite@8.4.4
-  - '@fontsource/noto-serif-sc@6.0.1'
 overrides:
   mermaid>katex: 0.19.1
