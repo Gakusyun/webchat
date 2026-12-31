@@ -1,6 +1,19 @@
 .ds-markdown {
   font: var(--dsw-font-markdown-base);
   color: var(--dsw-alias-label-primary);
+  text-align: justify;
+}
+
+/* 代码块、表格与标题保持左对齐 */
+.ds-markdown pre,
+.ds-markdown table,
+.ds-markdown h1,
+.ds-markdown h2,
+.ds-markdown h3,
+.ds-markdown h4,
+.ds-markdown h5,
+.ds-markdown h6 {
+  text-align: left;
 }
 
 .ds-markdown strong {

@@ -39,6 +39,7 @@
   background-color: var(--dsw-specific-bubble);
   white-space: pre-wrap;
   word-break: break-word;
+  text-align: justify;
 }
 
 @media not all and (min-width: 440px) {
