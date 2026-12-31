@@ -259,6 +259,25 @@ export const IconSendOutline16 = () => (
   </svg>
 )
 
+export const IconShareOutline16 = () => (
+  <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M8 10.25V1.75M4.75 4.75L8 1.5L11.25 4.75"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M3 7.75V12.25C3 12.8023 3.44772 13.25 4 13.25H12C12.5523 13.25 13 12.8023 13 12.25V7.75"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)
+
 /** 设置图标直接绘制路径，各实例在侧边栏和弹窗中独立显示。 */
 export const IconSettingsOutline16 = () => (
   <svg width={16} height={16} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">

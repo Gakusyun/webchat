@@ -1,12 +1,16 @@
 import { useTranslate } from '../../i18n/index.js'
 import clsx from 'clsx'
+import { useState } from 'preact/hooks'
 import { memo } from 'preact/compat'
-import { IconRefreshOutline16, IconWarningOutline16 } from '../base/icons.js'
+import { IconRefreshOutline16, IconShareOutline16, IconWarningOutline16 } from '../base/icons.js'
 import { describeReply } from '../../services/chat/describe.js'
 import { canContinueReply } from '../../services/chat/reply.js'
 import { continueReply, regenerateReply } from '../../services/chat/store.js'
 import { stopReadAloud } from '../../services/speech/readAloud.js'
-import type { AssistantMessage as AssistantMessageType } from '../../services/chat/types.js'
+import type {
+  AssistantMessage as AssistantMessageType,
+  UserMessage as UserMessageType,
+} from '../../services/chat/types.js'
 import { openSettings } from '../settings/settingsDialogState.js'
 import { IconButton } from '../base/IconButton.js'
 import { Button } from '../base/Button.js'
@@ -16,6 +20,7 @@ import { toggleSearchPanel, useSearchPanel } from '../search/searchPanelState.js
 import { ReadAloudButton } from './ReadAloudButton.js'
 import { CopyButton } from './CopyButton.js'
 import { ReplyArea } from './ReplyArea.js'
+import { ShareImageDialog } from './ShareImageDialog.js'
 import { useReplyView } from './useReplyView.js'
 import {
   BranchSwitcher,
@@ -29,6 +34,7 @@ const TOP_UP_URL = 'https://platform.deepseek.com/top_up'
 export const AssistantMessage = memo(function AssistantMessage({
   sessionId,
   message,
+  question,
   isLast,
   streaming,
   busy,
@@ -37,6 +43,8 @@ export const AssistantMessage = memo(function AssistantMessage({
 }: {
   sessionId: string
   message: AssistantMessageType
+  /** 触发这条回答的用户提问，用于截图分享 */
+  question: UserMessageType | null
   isLast: boolean
   streaming: boolean
   busy: boolean
@@ -53,7 +61,12 @@ export const AssistantMessage = memo(function AssistantMessage({
   const responseText = [answer?.text, notice?.presentation === 'response' ? notice.text : null]
     .filter(Boolean)
     .join('\n\n')
+  // 截图分享保留加粗、代码等 markdown 结构和引用角标；文案与 copyText 一致
+  const shareContent = [answer?.markdown, notice?.presentation === 'response' ? notice.text : null]
+    .filter(Boolean)
+    .join('\n\n')
   const copyText = responseText || notice?.text
+  const [sharing, setSharing] = useState(false)
   const waiting = streaming && view.steps.length === 0 && !view.answer && !message.thinking
   const summaryEntry = `${message.id}-summary`
   return (
@@ -146,6 +159,14 @@ export const AssistantMessage = memo(function AssistantMessage({
             {responseText && !refused ? (
               <ReadAloudButton messageId={message.id} text={responseText} />
             ) : null}
+            {shareContent ? (
+              <IconButton
+                icon={<IconShareOutline16 />}
+                tooltip={t('shareImage')}
+                tooltipPlacement="bottom"
+                onClick={() => setSharing(true)}
+              />
+            ) : null}
             <IconButton
               icon={<IconRefreshOutline16 />}
               tooltip={t('regenerate')}
@@ -173,6 +194,15 @@ export const AssistantMessage = memo(function AssistantMessage({
           ) : null}
         </div>
       )}
+      {sharing && shareContent ? (
+        <ShareImageDialog
+          messageId={message.id}
+          content={shareContent}
+          sources={view.sources}
+          question={question}
+          onClose={() => setSharing(false)}
+        />
+      ) : null}
     </div>
   )
 })

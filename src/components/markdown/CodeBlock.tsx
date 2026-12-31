@@ -104,8 +104,12 @@ export const CodeBlock = memo(function CodeBlock({
     const name = lang !== null && loaded ? lang : 'plaintext'
     return Prism.highlight(code, Prism.languages[name], name)
   }, [code, lang, loaded])
+  // data-highlight-pending：截图分享会等待高亮语言包加载完成后再生成图片
   return (
-    <div className="md-code-block">
+    <div
+      className="md-code-block"
+      data-highlight-pending={lang !== null && !loaded ? '' : undefined}
+    >
       <div className="md-code-block-banner">
         <CodeInfoRow
           code={code}
