@@ -14,6 +14,7 @@
     "format": "oxfmt --write ."
   },
   "dependencies": {
+    "@fontsource/noto-serif-sc": "^6.0.1",
     "@types/katex": "^0.16.8",
     "@types/mdast": "~4.0.4",
     "@types/prismjs": "^1.26.6",
