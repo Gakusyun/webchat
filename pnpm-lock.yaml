@@ -56,6 +56,9 @@ importers:
       micromark-extension-llm-math:
         specifier: 3.1.0
         version: 3.1.0
+      pangu:
+        specifier: 11.0.0
+        version: 11.0.0
       preact:
         specifier: ^11.3.0
         version: 11.3.0
@@ -1417,6 +1420,11 @@ packages:
         optional: true
       vite-plus:
         optional: true
+
+  pangu@11.0.0:
+    resolution: {integrity: sha512-l8Cn2UL9Zvz+WBVM0Dm8RHL54QcEgjMWuDhZOXEdxA0ofchjw2dWad7sQuWkRFl9ryECcj5KE0gQ0xnxdQggdw==}
+    engines: {node: '>=20.0.0'}
+    hasBin: true
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -2826,6 +2834,8 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.100.0
       '@oxlint/binding-win32-ia32-msvc': 1.100.0
       '@oxlint/binding-win32-x64-msvc': 1.100.0
+
+  pangu@11.0.0: {}
 
   picocolors@1.1.1: {}
 
